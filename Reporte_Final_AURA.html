@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>AURA - Reporte de Proyecto Final</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    margin: 40px;
+  }
+  h1 {
+    color: #5B21B6; /* Violeta principal */
+    font-size: 28pt;
+    border-bottom: 2px solid #5B21B6;
+    padding-bottom: 5px;
+    margin-top: 0;
+  }
+  h2 {
+    color: #7C3AED;
+    font-size: 18pt;
+    border-bottom: 1px solid #E5E7EB;
+    padding-bottom: 3px;
+    margin-top: 30px;
+  }
+  h3 {
+    color: #8B5CF6;
+    font-size: 14pt;
+    margin-top: 20px;
+  }
+  h4 {
+    color: #4B5563;
+    font-size: 12pt;
+    margin-top: 15px;
+  }
+  p {
+    font-size: 11pt;
+    text-align: justify;
+    margin-bottom: 12px;
+  }
+  ul, ol {
+    margin-bottom: 12px;
+    padding-left: 20px;
+  }
+  li {
+    font-size: 11pt;
+    margin-bottom: 5px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 10pt;
+  }
+  th {
+    background-color: #7C3AED;
+    color: #FFFFFF;
+    font-weight: bold;
+    text-align: left;
+    padding: 10px;
+    border: 1px solid #D1D5DB;
+  }
+  td {
+    padding: 10px;
+    border: 1px solid #D1D5DB;
+    text-align: left;
+  }
+  tr:nth-child(even) {
+    background-color: #F9FAFB;
+  }
+  code {
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+    background-color: #F3F4F6;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: 9.5pt;
+    color: #D97706;
+  }
+  pre {
+    background-color: #F3F4F6;
+    border-left: 4px solid #7C3AED;
+    padding: 15px;
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+    font-size: 9.5pt;
+    overflow-x: auto;
+    margin: 15px 0;
+  }
+  pre code {
+    background-color: transparent;
+    padding: 0;
+    color: #1F2937;
+  }
+  .cover-page {
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 150px;
+    page-break-after: always;
+  }
+  .cover-title {
+    font-size: 36pt;
+    color: #5B21B6;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  .cover-subtitle {
+    font-size: 18pt;
+    color: #6B7280;
+    margin-bottom: 80px;
+  }
+  .cover-details {
+    font-size: 12pt;
+    margin-top: 100px;
+    line-height: 2;
+  }
+  .flowchart-container {
+    background-color: #F5F3FF;
+    border: 1px solid #DDD6FE;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    font-size: 10.5pt;
+  }
+  .flowchart-step {
+    background-color: #FFFFFF;
+    border: 1px solid #7C3AED;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 10px 0;
+    text-align: center;
+    font-weight: bold;
+    color: #5B21B6;
+  }
+  .flowchart-arrow {
+    text-align: center;
+    color: #8B5CF6;
+    font-weight: bold;
+    font-size: 14pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover-page">
+  <div class="cover-title">AURA</div>
+  <div class="cover-subtitle">Plataforma de Belleza y Bienestar</div>
+  
+  <div class="cover-details">
+    <p><strong>Reporte de Proyecto Final</strong></p>
+    <p><strong>Materia:</strong> Infraestructura de Plataformas</p>
+    <p>Universidad de Especialidades Espíritu Santo (UEES)</p>
+    <p>Año: 2025</p>
+    <br><br>
+    <p><strong>Integrantes:</strong><br>
+    Jean Pierre Zambrano<br>
+    Valentina Tenesaca<br>
+    Ainara Galarraga<br>
+    Victoria Ronquillo<br>
+    Mía Yánez</p>
+  </div>
+</div>
+
+<h2>1. Introducción y Antecedentes</h2>
+
+<h3>1.1 Introducción</h3>
+<p>AURA es una plataforma digital diseñada para conectar a usuarios con spas, peluquerías y centros de bienestar en todo Ecuador. A través de un modelo inspirado en plataformas de corretaje de servicios, AURA actúa como intermediario entre el cliente y los establecimientos de belleza, facilitando el proceso de búsqueda, reserva y pago de servicios.</p>
+<p>La plataforma permite al usuario acceder a una amplia oferta de servicios —masajes, faciales, maquillaje, manicure, entre otros— en cualquier ciudad del país, tomando decisiones informadas gracias a reseñas, calificaciones y tendencias del momento.</p>
+
+<h3>1.2 Antecedentes</h3>
+<p>En Ecuador, la industria de la belleza y el bienestar ha experimentado un crecimiento sostenido en los últimos años. Sin embargo, la mayoría de los establecimientos del sector siguen dependiendo de canales tradicionales —llamadas telefónicas, redes sociales informales o visitas directas— para gestionar sus reservas, lo que genera ineficiencias tanto para el negocio como para el cliente.</p>
+<p>Plataformas internacionales como Fresha, Booksy o StyleSeat han demostrado que digitalizar este proceso genera valor real: reducción de citas perdidas, mayor visibilidad para los negocios y una experiencia de usuario más fluida. AURA nace con la visión de llenar este vacío en el mercado ecuatoriano, ofreciendo una solución localizada, accesible y fácil de usar.</p>
+
+<h2>2. Modelo de Negocio</h2>
+<p>AURA opera bajo un modelo de plataforma multilateral (<i>multi-sided platform</i>), similar al de marketplaces de servicios. La plataforma conecta dos actores principales:</p>
+<ul>
+  <li><strong>Establecimientos (oferta):</strong> Spas, peluquerías, centros de estética y bienestar que publican sus servicios, horarios y precios en la plataforma.</li>
+  <li><strong>Usuarios (demanda):</strong> Personas que buscan, reservan y pagan servicios de belleza en su ciudad o en cualquier punto del Ecuador.</li>
+</ul>
+
+<h3>2.1 Propuesta de Valor</h3>
+<ul>
+  <li><strong>Para el usuario:</strong> Acceso centralizado a cientos de establecimientos, con filtros por ciudad, tipo de servicio, precio y reseñas (<i>reviews</i>).</li>
+  <li><strong>Para el establecimiento:</strong> Visibilidad digital, gestión de agenda automatizada y reducción de ausencias mediante confirmaciones y recordatorios.</li>
+</ul>
+
+<h3>2.2 Fuentes de Ingreso</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 30%">Fuente</th>
+      <th style="width: 70%">Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Comisión por reserva</strong></td>
+      <td>Porcentaje sobre cada transacción completada a través de la plataforma.</td>
+    </tr>
+    <tr>
+      <td><strong>Suscripción premium (negocio)</strong></td>
+      <td>Plan mensual para establecimientos con mayor visibilidad y herramientas avanzadas de gestión.</td>
+    </tr>
+    <tr>
+      <td><strong>Publicidad destacada</strong></td>
+      <td>Establecimientos que pagan por aparecer primero en resultados de búsqueda.</td>
+    </tr>
+    <tr>
+      <td><strong>Pago en app</strong></td>
+      <td>Procesamiento de pagos con tarjeta de crédito/débito genera una comisión transaccional.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Principios de Diseño</h2>
+<p>AURA fue diseñada considerando principios de usabilidad centrados en el usuario, asegurando que tanto clientes como establecimientos puedan operar la plataforma de forma intuitiva y eficiente.</p>
+
+<h3>3.1 Affordance</h3>
+<p>El <i>affordance</i> hace referencia a las propiedades de los elementos de interfaz que sugieren cómo deben ser usados. En AURA:</p>
+<ul>
+  <li>Los botones de reserva tienen forma prominente y colores contrastantes (violeta sobre blanco) para indicar que son accionables.</li>
+  <li>Las tarjetas de los establecimientos tienen efecto de elevación (sombra) al pasar el cursor, comunicando que son elementos clicables.</li>
+  <li>El ícono de calendario en el proceso de reserva indica visualmente que se está seleccionando una fecha.</li>
+  <li>Las estrellas de calificación son reconocibles universalmente como indicadores de valoración.</li>
+</ul>
+
+<h3>3.2 Simplificadores (Simplifiers)</h3>
+<p>Los simplificadores reducen la carga cognitiva del usuario, facilitando la toma de decisiones:</p>
+<ul>
+  <li><strong>Filtros inteligentes:</strong> El usuario puede buscar por ciudad, tipo de servicio o precio con un solo clic.</li>
+  <li><strong>Proceso de reserva simplificado:</strong> Elegir servicio &rarr; seleccionar profesional, fecha/hora &rarr; pago &rarr; confirmar.</li>
+  <li><strong>Historial de citas accesible:</strong> Dashboard "Mi Agenda" interactivo mensual, eliminando la necesidad de recordar reservas pasadas.</li>
+  <li><strong>Opciones de pago claras:</strong> Pago mediante pasarela digital de tarjeta en la app o pago presencial en el establecimiento.</li>
+</ul>
+
+<h3>3.3 Consistencia Visual</h3>
+<p>Se mantuvo una paleta de colores y tipografía uniforme (Outfit e Inter) en toda la aplicación, reforzando la identidad de AURA y reduciendo la curva de aprendizaje para nuevos usuarios.</p>
+
+<h2>4. Requerimientos Funcionales</h2>
+<p>Los requerimientos funcionales definen el comportamiento esperado de la plataforma AURA:</p>
+
+<h3>4.1 Módulo de Usuarios</h3>
+<ul>
+  <li><strong>RF-01:</strong> El usuario puede registrarse e iniciar sesión con correo electrónico o proveedor externo (Google OAuth).</li>
+  <li><strong>RF-02:</strong> El usuario puede buscar establecimientos por nombre, ciudad o tipo de servicio.</li>
+  <li><strong>RF-03:</strong> El usuario puede ver el perfil de cada establecimiento con fotos, servicios, precios y reviews.</li>
+  <li><strong>RF-04:</strong> El usuario puede filtrar resultados por calificación, precio y disponibilidad.</li>
+  <li><strong>RF-05:</strong> El usuario puede ver tendencias de servicios populares en su ciudad (vía simulación de feeds de tendencias de belleza).</li>
+</ul>
+
+<h3>4.2 Módulo de Reservas</h3>
+<ul>
+  <li><strong>RF-06:</strong> El usuario puede seleccionar un servicio, profesional, fecha y hora disponible.</li>
+  <li><strong>RF-07:</strong> El sistema registra la reserva con un estado inicial <code>pending</code> (pendiente) y gatilla notificaciones en tiempo real al establecimiento.</li>
+  <li><strong>RF-08:</strong> El usuario puede cancelar o reprogramar una cita directamente desde su agenda interactiva.</li>
+  <li><strong>RF-09:</strong> El usuario puede elegir pagar en la app (ingresando tarjeta con validación de datos) o en el establecimiento (pago en local).</li>
+</ul>
+
+<h3>4.3 Módulo de Establecimientos (Partner Dashboard)</h3>
+<ul>
+  <li><strong>RF-10:</strong> El establecimiento puede registrar su perfil con nombre, dirección, fotos y servicios.</li>
+  <li><strong>RF-11:</strong> El establecimiento puede gestionar su disponibilidad, catálogo de servicios (creación, edición, borrado) y profesionales asignados.</li>
+  <li><strong>RF-12:</strong> El establecimiento puede ver un panel de reservas activas, cambiar el estado de las reservas (<code>approved</code> / <code>rejected</code>) y visualizar estadísticas básicas.</li>
+</ul>
+
+<h3>4.4 Módulo de Reviews e Interacciones</h3>
+<ul>
+  <li><strong>RF-13:</strong> El usuario puede dejar una reseña (calificación de 1 a 5 estrellas y comentario) tras completar una cita, actualizando el promedio del local en tiempo real.</li>
+  <li><strong>RF-14:</strong> Las reviews son visibles en el perfil de cada establecimiento ordenadas cronológicamente.</li>
+</ul>
+
+<h3>4.5 Módulo de Campañas y Descuentos</h3>
+<ul>
+  <li><strong>RF-15:</strong> El sistema permite la activación de promociones globales (ej. banner interactivo de 20% de descuento "Oferta del Día"), calculando y desglosando en tiempo real el precio original, el descuento y el monto total neto antes del checkout.</li>
+</ul>
+
+<h2>5. Diseño y Flujo</h2>
+<p>El diseño de AURA fue estructurado optimizando la navegación móvil y web mediante flujos bien delimitados.</p>
+
+<h3>5.1 Flujo Principal del Usuario</h3>
+<p>El recorrido del usuario en la plataforma sigue la siguiente secuencia de pantallas y módulos:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 8%; text-align: center;">#</th>
+      <th style="width: 25%">Pantalla / Paso</th>
+      <th style="width: 47%">Descripción</th>
+      <th style="width: 20%">Requerimientos</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center;"><strong>1</strong></td>
+      <td><strong>Home / Explorador</strong></td>
+      <td>Categorías fotográficas (Maquillaje, Uñas, Cabello, Spa), barra de búsqueda, filtro por ciudad y banner dinámico de promoción diaria.</td>
+      <td>RF-02, RF-04, RF-05, RF-15</td>
+    </tr>
+    <tr>
+      <td style="text-align: center;"><strong>2</strong></td>
+      <td><strong>Perfil del Spa</strong></td>
+      <td>Portada del establecimiento, descripción, galería, listado interactivo de servicios y calificaciones de clientes.</td>
+      <td>RF-03, RF-14</td>
+    </tr>
+    <tr>
+      <td style="text-align: center;"><strong>3</strong></td>
+      <td><strong>Selección de Profesional</strong></td>
+      <td>El usuario escoge el estilista o cosmiatra de su preferencia de acuerdo con el servicio.</td>
+      <td>RF-06, RF-11</td>
+    </tr>
+    <tr>
+      <td style="text-align: center;"><strong>4</strong></td>
+      <td><strong>Agenda y Slots de Hora</strong></td>
+      <td>Calendario interactivo con horas disponibles en tiempo real según la agenda laboral del profesional.</td>
+      <td>RF-06, RF-11</td>
+    </tr>
+    <tr>
+      <td style="text-align: center;"><strong>5</strong></td>
+      <td><strong>Pantalla de Checkout/Pago</strong></td>
+      <td>Selección del método de pago (Tarjeta vs Pago en Local). Desglose interactivo del costo con aplicación automática de promociones. Formulario seguro para datos de tarjeta.</td>
+      <td>RF-09, RF-16</td>
+    </tr>
+    <tr>
+      <td style="text-align: center;"><strong>6</strong></td>
+      <td><strong>Mis Citas (Mi Agenda)</strong></td>
+      <td>Calendario interactivo de reservas mensual (June 2026). Marca los días con citas programadas y permite consultarlas detalladamente o cancelarlas.</td>
+      <td>RF-08, RF-17</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>5.2 Arquitectura de Infraestructura: Stack Tecnológico</h3>
+<p>El stack tecnológico fue elegido para asegurar una arquitectura serverless ágil, de alta disponibilidad y bajo costo operativo:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 25%">Capa</th>
+      <th style="width: 25%">Tecnología</th>
+      <th style="width: 50%">Justificación</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Frontend / Full-stack</strong></td>
+      <td>Next.js 14 / React (App Router)</td>
+      <td>Renderizado híbrido (SSR/SSG), API Routes integradas y despliegue rápido optimizado en Vercel.</td>
+    </tr>
+    <tr>
+      <td><strong>Backend / BaaS</strong></td>
+      <td>Supabase</td>
+      <td>Proveedor Backend-as-a-Service para base de datos relacional, Auth y servicios en tiempo real.</td>
+    </tr>
+    <tr>
+      <td><strong>Base de Datos</strong></td>
+      <td>PostgreSQL (Supabase)</td>
+      <td>Motor relacional robusto para manejar con exactitud disponibilidad de slots, reservas de citas y RLS.</td>
+    </tr>
+    <tr>
+      <td><strong>Autenticación</strong></td>
+      <td>Supabase Auth</td>
+      <td>Manejo seguro de sesiones mediante Login por Correo/Password y Google OAuth de forma nativa.</td>
+    </tr>
+    <tr>
+      <td><strong>Manejo de Estado</strong></td>
+      <td>Zustand</td>
+      <td>Almacenamiento y sincronización de estados del cliente (filtros, promociones activas y checkout).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>5.2.1 Flexibilidad Arquitectónica: Sandbox en Circuito Cerrado (Mock Mode)</h4>
+<p>Para garantizar la portabilidad académica y permitir pruebas sin depender de conexiones activas a la base de datos externa de producción, la infraestructura de AURA fue implementada con un <strong>diseño híbrido en circuito cerrado (Mock Mode)</strong>.</p>
+<p>Si las variables de entorno de Supabase no están definidas en el servidor, el cliente de base de datos (<code>supabase.ts</code>) conmuta automáticamente a un modo local seguro, persistiendo las citas en un caché del servidor Next.js y gestionando el estado de la app en un almacén reactivo de Zustand. Esto permite el funcionamiento offline completo de la aplicación.</p>
+
+<h2>6. Implementación y Flujo de Datos</h2>
+
+<h3>6.1 Flujo Circular de Datos (Closed Loop / Circuito Cerrado)</h3>
+<p>El intercambio de información en la infraestructura de AURA se rige bajo un esquema de <strong>flujo circular de datos</strong>. En lugar de ser un flujo unidireccional y lineal, la confirmación y el estado de la reserva viajan en un ciclo de retroalimentación bidireccional continuo:</p>
+
+<div class="flowchart-container">
+  <div class="flowchart-step">1. Cliente / Interfaz de Usuario<br><span style="font-weight:normal; font-size:9pt; color:#666;">Selección de cita y pago. Estado inicial: pendiente (pending).</span></div>
+  <div class="flowchart-arrow">&darr; <span style="font-size:9pt; font-weight:normal;">Envía POST /api/citas</span></div>
+  <div class="flowchart-step">2. Servidor Next.js & Base de Datos<br><span style="font-weight:normal; font-size:9pt; color:#666;">Inserción en tabla relacional 'citas_aura'.</span></div>
+  <div class="flowchart-arrow">&darr; <span style="font-size:9pt; font-weight:normal;">Supabase Realtime Listener</span></div>
+  <div class="flowchart-step">3. Panel del Establecimiento (Spa Owner)<br><span style="font-weight:normal; font-size:9pt; color:#666;">El spa dueño visualiza la cita en tiempo real.</span></div>
+  <div class="flowchart-arrow">&darr; <span style="font-size:9pt; font-weight:normal;">Acción de Negocio: Aprobar / Rechazar</span></div>
+  <div class="flowchart-step">4. Servidor Next.js & Base de Datos<br><span style="font-weight:normal; font-size:9pt; color:#666;">Ejecuta UPDATE en citas_aura modificando el estado.</span></div>
+  <div class="flowchart-arrow">&darr; <span style="font-size:9pt; font-weight:normal;">Realtime Broadcast / Sincronización</span></div>
+  <div class="flowchart-step">5. Retorno al Cliente (Usuario)<br><span style="font-weight:normal; font-size:9pt; color:#666;">El calendario del usuario cambia de color a aprobado y recibe notificación.</span></div>
+</div>
+
+<p>Este ciclo circular garantiza la consistencia del estado en todas las terminales en tiempo real, evitando discrepancias de agenda entre el spa y el cliente final.</p>
+
+<h3>6.2 Estructura de Base de Datos (Supabase Schema)</h3>
+<p>Las tablas y las políticas de seguridad de la base de datos se configuran de la siguiente manera:</p>
+<ul>
+  <li><code>users</code>: Perfiles de usuarios con roles definidos (<code>client</code>, <code>spa</code>, <code>admin</code>) y políticas RLS (<i>Row Level Security</i>) para que solo el propietario edite sus datos.</li>
+  <li><code>spas</code>: Información física y de rating del establecimiento.</li>
+  <li><code>services</code>: Catálogo de tratamientos ofertados, sus precios y duraciones.</li>
+  <li><code>citas_aura</code>: Tabla principal que registra las citas confirmadas o pendientes, integrando los nuevos campos de <code>price_paid</code> y <code>payment_method</code> para soportar el flujo de checkout.</li>
+</ul>
+
+<h3>6.3 Fragmentos de Código Representativos</h3>
+
+<h4>Consulta de Citas de un Spa (API Router / Database Query)</h4>
+<p>Consulta que extrae las citas programadas vigentes asociadas a un establecimiento en particular, ordenadas cronológicamente:</p>
+
+<pre><code>// src/app/api/citas/route.ts
+import { NextResponse } from 'next/server';
+import { supabase } from '@/lib/supabase';
+
+export async function GET(request: Request) {
+  try {
+    if (supabase) {
+      const { data, error } = await supabase
+        .from('citas_aura')
+        .select('*')
+        .order('date', { ascending: true });
+        
+      if (!error && data) {
+        return NextResponse.json({ success: true, data });
+      }
+    }
+    
+    // Si no hay Supabase, responde con el circuito cerrado de pruebas local (Mock Mode)
+    return NextResponse.json({ success: true, data: serverMockCitas });
+  } catch (error: any) {
+    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  }
+}</code></pre>
+
+<h4>Manejo del Circuito Cerrado Local (Zustand Store)</h4>
+<p>Fragmento de código en la lógica del cliente que implementa el flujo híbrido local si no se detecta conexión activa a Supabase:</p>
+
+<pre><code>// src/store/useStore.ts
+confirmBooking: async () => {
+  const { spaId, serviceId, employeeId, date, time } = get().bookingState;
+  const { user } = get();
+
+  if (!user || !spaId || !serviceId || !employeeId || !date || !time) return false;
+
+  try {
+    const response = await fetch('/api/citas', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        user_id: user.id,
+        spa_id: spaId,
+        service_id: serviceId,
+        employee_id: employeeId,
+        date,
+        time,
+        price_paid: get().services.find(s => s.id === serviceId)?.price || 0,
+        payment_method: get().paymentMethod || 'local'
+      }),
+    });
+
+    const resData = await response.json();
+
+    if (resData.success && resData.data) {
+      const createdCita: Appointment = resData.data;
+      set((state) => ({
+        appointments: [createdCita, ...state.appointments],
+        bookingState: { spaId: null, serviceId: null, employeeId: null, date: null, time: null },
+      }));
+      return true;
+    }
+    return false;
+  } catch (err) {
+    console.error('Error al confirmar reserva en el circuito de la API:', err);
+    return false;
+  }
+}</code></pre>
+
+<h2>7. Bitácora del Proyecto</h2>
+<p>Registro de contribuciones y responsabilidades del equipo de desarrollo de AURA.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 30%">Integrante</th>
+      <th style="width: 50%">Rol y Aporte Principal</th>
+      <th style="width: 20%">Firma / Validación</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Jean Pierre Zambrano</strong></td>
+      <td>Introducción, antecedentes y análisis de problemáticas del mercado de bienestar en Ecuador.</td>
+      <td><i>Validado</i></td>
+    </tr>
+    <tr>
+      <td><strong>Valentina Tenesaca</strong></td>
+      <td>Definición del Modelo de Negocio (plataforma multilateral, flujo de ingresos y costos).</td>
+      <td><i>Validado</i></td>
+    </tr>
+    <tr>
+      <td><strong>Ainara Galarraga</strong></td>
+      <td>Diseño UI/UX, definición de Affordances, Simplifiers y consistencia de marca.</td>
+      <td><i>Validado</i></td>
+    </tr>
+    <tr>
+      <td><strong>Victoria Ronquillo</strong></td>
+      <td>Redacción y análisis de Requerimientos Funcionales y Casos de Uso.</td>
+      <td><i>Validado</i></td>
+    </tr>
+    <tr>
+      <td><strong>Mía Yánez</strong></td>
+      <td>Desarrollo del código en Next.js, API routes, esquemas de bases de datos relacionales y Zustand store.</td>
+      <td><i>Validado</i></td>
+    </tr>
+  </tbody>
+</table>
+
+<br>
+<p style="text-align: center; font-style: italic; color: #6B7280; font-size: 9.5pt;">UEES — Infraestructura de Plataformas — 2025</p>
+
+</body>
+</html>
