@@ -154,6 +154,14 @@ function LoginContent() {
     );
     if (res.success) {
       setSuccessMsg('¡Cuenta creada con éxito! Redirigiendo...');
+
+        // Aviso de bienvenida vía n8n (no bloquea el flujo si falla)
+      fetch('https://valentinatenesaca.app.n8n.cloud/webhook/nuevo-registro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre: data.name, correo: data.email }),
+      }).catch((err) => console.error('Error avisando a n8n:', err));
+
       setTimeout(() => {
         if (data.role === 'spa') router.push('/dashboard');
         else router.push('/');
